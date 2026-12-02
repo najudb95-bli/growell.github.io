@@ -250,7 +250,6 @@
     </div>
 
     <form id="retreatForm">
-      <!-- 1. 기본 인적사항 -->
       <div class="card">
         <h2 class="section-title">기본 인적사항</h2>
 
@@ -278,7 +277,6 @@
         </div>
       </div>
 
-      <!-- 2. 참석 일정 및 이동 수단 -->
       <div class="card">
         <h2 class="section-title">참석 일정 및 이동 수단</h2>
 
@@ -302,7 +300,6 @@
           </div>
         </div>
 
-        <!-- 전일 참석 전용 영역 (6~7번) -->
         <div id="fullAttendSection" class="hidden">
           <div class="field">
             <label class="q-label">6. 이동 수단 <span class="req">*</span></label>
@@ -321,7 +318,6 @@
           </div>
         </div>
 
-        <!-- 부분 참석 전용 영역 (8~10번) -->
         <div id="partialAttendSection" class="hidden">
           <div class="field">
             <label class="q-label" for="partialType">8. 부분 참석 형태 <span class="req">*</span></label>
@@ -340,7 +336,6 @@
             </select>
           </div>
 
-          <!-- 6, 7번 선택 시 추가 질문 (9~10번) -->
           <div id="partialEveningSection" class="hidden">
             <div class="field">
               <label class="q-label" for="arrivalTime">9. 저녁 차량 배차 전 교회 도착 가능 시간 (6, 7번 선택 시)</label>
@@ -361,7 +356,6 @@
           </div>
         </div>
 
-        <!-- 사전 등록 할인 체크 및 예상 회비 요약 -->
         <div id="earlyBirdField" class="field hidden" style="margin-top: 16px;">
           <label class="option-item">
             <input type="checkbox" id="isEarlyBird" name="isEarlyBird" />
@@ -388,7 +382,6 @@
         </div>
       </div>
 
-      <!-- 3. 여행자 보험 -->
       <div class="card">
         <h2 class="section-title">여행자 보험 가입</h2>
         <p class="help-text">여행자 보험 가입을 위한 주민등록번호 조사로 해당 용도 외에는 사용하지 않으며, 가입 후 바로 파기 예정입니다.</p>
@@ -407,7 +400,6 @@
         </div>
       </div>
 
-      <!-- 4. 티셔츠 및 건의사항 -->
       <div class="card">
         <h2 class="section-title">티셔츠 신청 및 건의사항</h2>
 
@@ -433,7 +425,6 @@
         </div>
       </div>
 
-      <!-- 5. 최종 안내사항 확인 -->
       <div class="card">
         <h2 class="section-title">최종 안내사항 확인 여부</h2>
         <div class="notice-box">
@@ -457,7 +448,6 @@
       <button type="submit" class="btn-submit" id="submitBtn">수련회 신청 제출하기</button>
     </form>
 
-    <!-- 제출 완료 후 입금 안내 화면 -->
     <div id="resultSection" class="result-card hidden">
       <h2>수련회 신청서가 접수되었습니다!</h2>
       <p>아래 계좌로 회비를 입금해 주셔야 <strong>최종 신청이 완료</strong>됩니다.</p>
@@ -473,28 +463,32 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgbxaFuLUt3NhbcqdvhUJo_WASefOiaH9t_GX6AepyIHcoyBvZTsK_Aofde6vwfpw6/exec";
+    var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwgbxaFuLUt3NhbcqdvhUJo_WASefOiaH9t_GX6AepyIHcoyBvZTsK_Aofde6vwfpw6/exec";
 
-    const form = document.getElementById("retreatForm");
-    const nameInput = document.getElementById("name");
-    const phoneInput = document.getElementById("phone");
-    const rrnInput = document.getElementById("rrn");
+    var form = document.getElementById("retreatForm");
+    var nameInput = document.getElementById("name");
+    var phoneInput = document.getElementById("phone");
+    var rrnInput = document.getElementById("rrn");
 
-    const fullAttendSection = document.getElementById("fullAttendSection");
-    const partialAttendSection = document.getElementById("partialAttendSection");
-    const partialTypeSelect = document.getElementById("partialType");
-    const partialEveningSection = document.getElementById("partialEveningSection");
-    const earlyBirdField = document.getElementById("earlyBirdField");
-    const isEarlyBirdCheckbox = document.getElementById("isEarlyBird");
+    var fullAttendSection = document.getElementById("fullAttendSection");
+    var partialAttendSection = document.getElementById("partialAttendSection");
+    var partialTypeSelect = document.getElementById("partialType");
+    var partialEveningSection = document.getElementById("partialEveningSection");
+    var earlyBirdField = document.getElementById("earlyBirdField");
+    var isEarlyBirdCheckbox = document.getElementById("isEarlyBird");
 
-    const feeDescEl = document.getElementById("feeDesc");
-    const feeAmountEl = document.getElementById("feeAmount");
-    const depositorHintEl = document.getElementById("depositorHint");
+    var feeDescEl = document.getElementById("feeDesc");
+    var feeAmountEl = document.getElementById("feeAmount");
+    var depositorHintEl = document.getElementById("depositorHint");
 
-    let currentFee = 0;
+    var currentFee = 0;
+
+    function onlyDigits(str) {
+      return String(str || "").replace(/[^0-9]/g, "");
+    }
 
     phoneInput.addEventListener("input", function (e) {
-      const digits = e.target.value.replace(/\D/g, "").slice(0, 11);
+      var digits = onlyDigits(e.target.value).slice(0, 11);
       if (digits.length > 7) {
         e.target.value = digits.slice(0, 3) + "-" + digits.slice(3, 7) + "-" + digits.slice(7);
       } else if (digits.length > 3) {
@@ -508,14 +502,14 @@
     nameInput.addEventListener("input", updateDepositorHint);
 
     rrnInput.addEventListener("input", function (e) {
-      const digits = e.target.value.replace(/\D/g, "").slice(0, 13);
+      var digits = onlyDigits(e.target.value).slice(0, 13);
       e.target.value = digits.length > 6 ? digits.slice(0, 6) + "-" + digits.slice(6) : digits;
     });
 
     function getDepositorName() {
-      const name = nameInput.value.trim();
-      const digits = phoneInput.value.replace(/\D/g, "");
-      const last4 = digits.length >= 4 ? digits.slice(-4) : "";
+      var name = nameInput.value.trim();
+      var digits = onlyDigits(phoneInput.value);
+      var last4 = digits.length >= 4 ? digits.slice(-4) : "";
       if (!name) return "-";
       return last4 ? name + last4 : name;
     }
@@ -525,15 +519,20 @@
     }
 
     function setRadioRequired(groupName, required) {
-      document.querySelectorAll('input[name="' + groupName + '"]').forEach(function (el) {
-        el.required = required;
-        if (!required) el.checked = false;
-      });
+      var items = document.querySelectorAll('input[name="' + groupName + '"]');
+      for (var i = 0; i < items.length; i++) {
+        items[i].required = required;
+        if (!required) items[i].checked = false;
+      }
+    }
+
+    function getCheckedValue(groupName) {
+      var checked = document.querySelector('input[name="' + groupName + '"]:checked');
+      return checked ? checked.value : "";
     }
 
     function updateUIAndFee() {
-      const checkedAttend = document.querySelector('input[name="attendType"]:checked');
-      const attendType = checkedAttend ? checkedAttend.value : "";
+      var attendType = getCheckedValue("attendType");
 
       if (attendType === "전일 참석") {
         fullAttendSection.classList.remove("hidden");
@@ -557,8 +556,8 @@
         setRadioRequired("fullLunch", false);
         partialTypeSelect.required = true;
 
-        const selectedOpt = partialTypeSelect.options[partialTypeSelect.selectedIndex];
-        const val = partialTypeSelect.value;
+        var selectedOpt = partialTypeSelect.options[partialTypeSelect.selectedIndex];
+        var val = partialTypeSelect.value;
 
         if (val === "6" || val === "7") {
           partialEveningSection.classList.remove("hidden");
@@ -572,12 +571,12 @@
         if (val === "9") {
           earlyBirdField.classList.remove("hidden");
           currentFee = isEarlyBirdCheckbox.checked ? 50000 : 55000;
-          feeDescEl.textContent = isEarlyBirdCheckbox.checked ? "부분 참석 ⑨번 (사전 등록)" : "부분 참석 ⑨번 (목 저녁~토)";
+          feeDescEl.textContent = isEarlyBirdCheckbox.checked ? "부분 참석 9번 (사전 등록)" : "부분 참석 9번 (목 저녁~토)";
         } else {
           earlyBirdField.classList.add("hidden");
           isEarlyBirdCheckbox.checked = false;
-          if (val) {
-            currentFee = Number(selectedOpt.dataset.fee || 0);
+          if (val && selectedOpt) {
+            currentFee = Number(selectedOpt.getAttribute("data-fee") || 0);
             feeDescEl.textContent = selectedOpt.text.split(" (")[0];
           } else {
             currentFee = 0;
@@ -595,50 +594,53 @@
       feeAmountEl.textContent = currentFee.toLocaleString() + "원";
     }
 
-    document.querySelectorAll('input[name="attendType"]').forEach(function (el) {
-      el.addEventListener("change", updateUIAndFee);
-    });
+    var attendRadios = document.querySelectorAll('input[name="attendType"]');
+    for (var i = 0; i < attendRadios.length; i++) {
+      attendRadios[i].addEventListener("change", updateUIAndFee);
+    }
     partialTypeSelect.addEventListener("change", updateUIAndFee);
     isEarlyBirdCheckbox.addEventListener("change", updateUIAndFee);
 
-    form.addEventListener("submit", async function (e) {
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      const checkedConsent = document.querySelector('input[name="rrnConsent"]:checked');
-      const consent = checkedConsent ? checkedConsent.value : "";
+      var consent = getCheckedValue("rrnConsent");
       if (consent !== "네") {
         alert("여행자 보험 가입을 위해 주민등록번호 활용에 동의해 주셔야 신청이 가능합니다.");
         return;
       }
 
-      const submitBtn = document.getElementById("submitBtn");
+      var submitBtn = document.getElementById("submitBtn");
       submitBtn.disabled = true;
       submitBtn.textContent = "제출 중입니다...";
 
-      const formData = new FormData(form);
-      const payload = Object.fromEntries(formData.entries());
+      var formData = new FormData(form);
+      var payload = {};
+      formData.forEach(function (value, key) {
+        payload[key] = value;
+      });
       payload.expectedFee = currentFee;
       payload.depositorName = getDepositorName();
       payload.submittedAt = new Date().toLocaleString("ko-KR");
 
-      try {
-        await fetch(SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload),
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+        .then(function () {
+          document.getElementById("resFee").textContent = currentFee.toLocaleString() + "원";
+          document.getElementById("resDepositor").textContent = payload.depositorName;
+          form.classList.add("hidden");
+          document.getElementById("resultSection").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        })
+        .catch(function () {
+          alert("제출 중 오류가 발생했습니다. 네트워크 상태를 확인 후 다시 시도해 주세요.");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "수련회 신청 제출하기";
         });
-
-        document.getElementById("resFee").textContent = currentFee.toLocaleString() + "원";
-        document.getElementById("resDepositor").textContent = payload.depositorName;
-        form.classList.add("hidden");
-        document.getElementById("resultSection").classList.remove("hidden");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      } catch (err) {
-        alert("제출 중 오류가 발생했습니다. 네트워크 상태를 확인 후 다시 시도해 주세요.");
-        submitBtn.disabled = false;
-        submitBtn.textContent = "수련회 신청 제출하기";
-      }
     });
   </script>
 </body>
